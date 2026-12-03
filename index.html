@@ -16,7 +16,7 @@ body{background:#090a0d;color:#f6f7f9;display:flex;flex-direction:column;align-i
 
 .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
 .logo{display:flex;align-items:center;gap:10px}
-.logo svg{width:68px;height:26px}
+.logo img{height:50px;width:auto;object-fit:contain}
 .counter{font-size:12px;color:#a6a9b1;font-weight:700;letter-spacing:.04em}
 
 .screen{display:none;animation:fadeIn .3s ease}
@@ -28,12 +28,14 @@ body{background:#090a0d;color:#f6f7f9;display:flex;flex-direction:column;align-i
 h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacing:-.04em;margin-bottom:10px}
 .hint{color:#9297a1;font-size:14px;line-height:1.5;margin-bottom:30px}
 
+/* Text input */
 .field-wrap{margin-bottom:30px}
 .field-label{font-size:12px;color:#a7abb4;margin-bottom:8px}
 .field-input{width:100%;height:58px;border:1px solid #555961;background:#202329;border-radius:14px;color:#f3f3f4;padding:0 18px;font-size:16px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
 .field-input:focus{border-color:#078cff;box-shadow:0 0 0 3px rgba(7,140,255,.18)}
 .field-input::placeholder{color:#5a6070}
 
+/* Choices */
 .choices{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
 .choice{background:#1a1c22;border:1.5px solid #2b2e37;border-radius:14px;padding:15px 17px;font-size:15px;line-height:1.3;color:#e8e9eb;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
 .choice:hover{border-color:#3d4150;background:#1e2028}
@@ -42,6 +44,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
 .choice.selected .dot{border-color:#078cff;background:#078cff}
 .choice.selected .dot::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff}
 
+/* Bottom nav */
 .bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 20px 24px;background:linear-gradient(to top,#090a0d 70%,transparent);display:flex;align-items:center;justify-content:space-between;max-width:520px;margin:0 auto}
 .bottom{left:50%;transform:translateX(-50%);width:100%}
 .btn-back{background:none;border:none;color:#9297a0;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 4px;font-family:inherit}
@@ -52,15 +55,19 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
 .btn-ok:active{transform:scale(.97)}
 .btn-ok .check{font-size:16px}
 
+/* Secure badge */
 .secure{text-align:center;color:#5a6070;font-size:12px;margin-top:20px}
 .secure b{color:#8a8e97}
 
+/* Final screen */
 .final-wrap{text-align:center}
 .check-circle{width:80px;height:80px;border-radius:50%;background:#071b36;border:1px solid #078cff;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 28px;box-shadow:0 0 0 12px rgba(7,140,255,.07)}
 .final-wrap h2{font-size:28px;margin-bottom:12px}
 .final-wrap p{color:#a5aab3;font-size:15px;line-height:1.6;max-width:340px;margin:0 auto 28px}
 .review-box{background:#15171c;border:1px solid #272b34;border-radius:14px;padding:16px 18px;text-align:left;color:#a2a7b0;font-size:13px;line-height:1.7;margin-bottom:30px}
 .review-box b{color:#e8e9eb;font-size:14px;display:block;margin-bottom:4px}
+.btn-submit{background:#078cff;border:none;border-radius:50px;padding:16px 36px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;width:100%;font-family:inherit;box-shadow:0 6px 20px rgba(7,140,255,.3);transition:background .15s}
+.btn-submit:hover{background:#0575e0}
 </style>
 </head>
 <body>
@@ -69,15 +76,12 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
 <div class="wrap">
   <div class="top-bar">
     <div class="logo">
-      <svg viewBox="0 0 68 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="26" height="26" rx="6" fill="#078cff"/>
-        <path d="M7 19L12 7l4 8 4-8 5 12" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="32" y="19" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="800" fill="#f6f7f9" letter-spacing="-0.04em">NEXO</text>
-      </svg>
+      <img src="./LOGO_-_NEXO.png" alt="Nexo">
     </div>
     <div class="counter" id="ctr">1 de 8</div>
   </div>
 
+  <!-- Tela 1: Nome -->
   <div class="screen active" id="s1">
     <div class="q-num">01 <span>↳</span></div>
     <h2>Como podemos chamar você?</h2>
@@ -89,6 +93,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Seus dados estão seguros</div>
   </div>
 
+  <!-- Tela 2: Desafio -->
   <div class="screen" id="s2">
     <div class="q-num">02 <span>↳</span></div>
     <h2>Qual é o principal desafio da sua empresa hoje?</h2>
@@ -101,6 +106,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Envio seguro</div>
   </div>
 
+  <!-- Tela 3: WhatsApp -->
   <div class="screen" id="s3">
     <div class="q-num">03 <span>↳</span></div>
     <h2>Qual é o seu melhor WhatsApp?</h2>
@@ -112,6 +118,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Seus dados estão seguros</div>
   </div>
 
+  <!-- Tela 4: Instagram/Site -->
   <div class="screen" id="s4">
     <div class="q-num">04 <span>↳</span></div>
     <h2>Onde podemos conhecer melhor sua empresa?</h2>
@@ -123,6 +130,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Envio seguro</div>
   </div>
 
+  <!-- Tela 5: Segmento -->
   <div class="screen" id="s5">
     <div class="q-num">05 <span>↳</span></div>
     <h2>Em qual segmento sua empresa atua?</h2>
@@ -137,6 +145,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Envio seguro</div>
   </div>
 
+  <!-- Tela 6: Investimento -->
   <div class="screen" id="s6">
     <div class="q-num">06 <span>↳</span></div>
     <h2>Quanto você pretende investir em marketing?</h2>
@@ -149,6 +158,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Envio seguro</div>
   </div>
 
+  <!-- Tela 7: Faturamento -->
   <div class="screen" id="s7">
     <div class="q-num">07 <span>↳</span></div>
     <h2>Qual é o faturamento médio mensal?</h2>
@@ -161,6 +171,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Envio seguro</div>
   </div>
 
+  <!-- Tela 8: Quando iniciar -->
   <div class="screen" id="s8">
     <div class="q-num">08 <span>↳</span></div>
     <h2>Quando você pretende iniciar?</h2>
@@ -171,6 +182,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
     <div class="secure"><b>🔒</b> Envio seguro</div>
   </div>
 
+  <!-- Tela final: Obrigado -->
   <div class="screen" id="s9">
     <div class="final-wrap">
       <div class="check-circle">✓</div>
@@ -184,6 +196,7 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
   </div>
 </div>
 
+<!-- Bottom nav (not shown on final screen) -->
 <div class="bottom" id="nav">
   <button class="btn-back" id="btn-back" onclick="goBack()">
     <span class="arr">‹</span> Voltar
@@ -197,71 +210,105 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
 var current = 1;
 var total = 8;
 var answers = {};
-var choiceScreens = {2:'ch2',5:'ch5',6:'ch6',7:'ch7',8:'ch8'};
-var inputScreens = {1:'f_nome',3:'f_wpp',4:'f_insta'};
-var okLabels = {1:'Continuar',2:'Ok',3:'Continuar',4:'Continuar',5:'Ok',6:'Ok',7:'Ok',8:'Enviar respostas'};
+var choiceScreens = {2:'ch2', 5:'ch5', 6:'ch6', 7:'ch7', 8:'ch8'};
+var inputScreens = {1:'f_nome', 3:'f_wpp', 4:'f_insta'};
+var okLabels = {1:'Continuar', 2:'Ok', 3:'Continuar', 4:'Continuar', 5:'Ok', 6:'Ok', 7:'Ok', 8:'Enviar respostas'};
 
-function updateUI(){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
-  document.getElementById('s'+(current<=total?current:9)).classList.add('active');
-  var pct=Math.round((current-1)/total*100);
-  document.getElementById('prog').style.width=pct+'%';
-  document.getElementById('ctr').textContent=current<=total?current+' de '+total:'';
-  var nav=document.getElementById('nav');
-  if(current>total){nav.style.display='none';return;}
-  nav.style.display='flex';
-  document.getElementById('btn-back').disabled=current===1;
-  document.getElementById('btn-label').textContent=okLabels[current]||'Ok';
+function updateUI() {
+  // Show screen
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('s' + (current <= total ? current : 9)).classList.add('active');
+
+  // Progress
+  var pct = Math.round((current - 1) / total * 100);
+  document.getElementById('prog').style.width = pct + '%';
+
+  // Counter
+  document.getElementById('ctr').textContent = current <= total ? current + ' de ' + total : '';
+
+  // Nav
+  var nav = document.getElementById('nav');
+  if (current > total) { nav.style.display = 'none'; return; }
+  nav.style.display = 'flex';
+  document.getElementById('btn-back').disabled = current === 1;
+  document.getElementById('btn-label').textContent = okLabels[current] || 'Ok';
 }
 
-document.querySelectorAll('.choices').forEach(function(group){
-  group.querySelectorAll('.choice').forEach(function(c){
-    c.addEventListener('click',function(){
-      group.querySelectorAll('.choice').forEach(function(x){x.classList.remove('selected');});
+// Choice selection
+document.querySelectorAll('.choices').forEach(function(group) {
+  group.querySelectorAll('.choice').forEach(function(c) {
+    c.addEventListener('click', function() {
+      group.querySelectorAll('.choice').forEach(function(x){ x.classList.remove('selected'); });
       c.classList.add('selected');
-      answers['q'+current]=c.getAttribute('data-val');
+      var key = 'q' + current;
+      answers[key] = c.getAttribute('data-val');
     });
   });
 });
 
-document.querySelectorAll('.field-input').forEach(function(inp){
-  inp.addEventListener('input',function(){
-    answers['q'+current]=inp.value.trim();
+// Input saving
+document.querySelectorAll('.field-input').forEach(function(inp) {
+  inp.addEventListener('input', function() {
+    var key = 'q' + current;
+    answers[key] = inp.value.trim();
   });
 });
 
-function validate(){
-  if(inputScreens[current]){
-    var val=document.getElementById(inputScreens[current]).value.trim();
-    if(!val){
-      var el=document.getElementById(inputScreens[current]);
-      el.focus();el.style.borderColor='#ff4d6d';
-      setTimeout(function(){el.style.borderColor='';},1500);
+function validate() {
+  if (inputScreens[current]) {
+    var val = document.getElementById(inputScreens[current]).value.trim();
+    if (!val) {
+      document.getElementById(inputScreens[current]).focus();
+      document.getElementById(inputScreens[current]).style.borderColor = '#ff4d6d';
+      setTimeout(function(){ document.getElementById(inputScreens[current]).style.borderColor = ''; }, 1500);
       return false;
     }
-    answers['q'+current]=val;
+    answers['q' + current] = val;
   }
-  if(choiceScreens[current]&&!answers['q'+current]){
-    var group=document.getElementById(choiceScreens[current]);
-    group.style.outline='1px solid #ff4d6d';group.style.borderRadius='14px';
-    setTimeout(function(){group.style.outline='';},1500);
-    return false;
+  if (choiceScreens[current]) {
+    if (!answers['q' + current]) {
+      var group = document.getElementById(choiceScreens[current]);
+      group.style.outline = '1px solid #ff4d6d';
+      group.style.borderRadius = '14px';
+      setTimeout(function(){ group.style.outline = ''; }, 1500);
+      return false;
+    }
   }
   return true;
 }
 
-function goNext(){
-  if(!validate())return;
-  if(current===total){try{sessionStorage.setItem('nexo_lead',JSON.stringify(answers));}catch(e){}}
-  current++;updateUI();window.scrollTo(0,0);
+function goNext() {
+  if (!validate()) return;
+  if (current === total) {
+    sendData();
+  }
+  current++;
+  updateUI();
+  window.scrollTo(0, 0);
 }
 
-function goBack(){
-  if(current>1){current--;updateUI();window.scrollTo(0,0);}
+function goBack() {
+  if (current > 1) { current--; updateUI(); window.scrollTo(0, 0); }
 }
 
-document.addEventListener('keydown',function(e){
-  if(e.key==='Enter'&&inputScreens[current])goNext();
+function sendData() {
+  // Send to WhatsApp (Nexo's number) with collected data
+  var msg = '🔵 *Novo lead — Nexo*\n\n';
+  msg += '👤 Nome: ' + (answers.q1 || '-') + '\n';
+  msg += '🎯 Desafio: ' + (answers.q2 || '-') + '\n';
+  msg += '📱 WhatsApp: ' + (answers.q3 || '-') + '\n';
+  msg += '🌐 Instagram/Site: ' + (answers.q4 || '-') + '\n';
+  msg += '🏢 Segmento: ' + (answers.q5 || '-') + '\n';
+  msg += '💰 Investimento: ' + (answers.q6 || '-') + '\n';
+  msg += '📊 Faturamento: ' + (answers.q7 || '-') + '\n';
+  msg += '⏰ Quando iniciar: ' + (answers.q8 || '-');
+  // Redirect or store — for now stores in sessionStorage
+  try { sessionStorage.setItem('nexo_lead', JSON.stringify(answers)); } catch(e){}
+}
+
+// Enter key support
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && inputScreens[current]) goNext();
 });
 
 updateUI();

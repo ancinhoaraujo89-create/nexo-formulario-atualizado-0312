@@ -11,29 +11,31 @@ body{background:#090a0d;color:#f6f7f9;display:flex;flex-direction:column;align-i
 .progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:#22252b;z-index:100}
 .progress-fill{height:100%;background:linear-gradient(90deg,#078cff,#4db8ff);border-radius:4px;transition:width .4s ease}
 .wrap{width:100%;max-width:520px;padding:24px 20px 80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo img{height:50px;width:auto;object-fit:contain}
-.counter{font-size:12px;color:#a6a9b1;font-weight:700;letter-spacing:.04em}
+.top-bar{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:36px}
+.logo img{transition:height .3s ease;object-fit:contain;width:auto}
+.counter{position:absolute;right:0;font-size:12px;color:#a6a9b1;font-weight:700;letter-spacing:.04em}
 .screen{display:none;animation:fadeIn .3s ease}
 .screen.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.q-num{color:#2cbcff;font-size:14px;font-weight:800;margin-bottom:16px;letter-spacing:-.02em}
+.q-header{display:flex;align-items:baseline;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.q-num{color:#2cbcff;font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .q-num span{color:#5a6070;font-weight:500}
-h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacing:-.04em;margin-bottom:10px}
-.hint{color:#9297a1;font-size:14px;line-height:1.5;margin-bottom:30px}
-.field-wrap{margin-bottom:30px}
-.field-label{font-size:12px;color:#a7abb4;margin-bottom:8px}
+h2{font-size:clamp(20px,5vw,28px);font-weight:780;line-height:1.2;letter-spacing:-.04em}
+.hint{color:#9297a1;font-size:14px;line-height:1.5;margin-bottom:20px}
+.field-wrap{margin-bottom:14px}
 .field-input{width:100%;height:58px;border:1px solid #555961;background:#202329;border-radius:14px;color:#f3f3f4;padding:0 18px;font-size:16px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
 .field-input:focus{border-color:#078cff;box-shadow:0 0 0 3px rgba(7,140,255,.18)}
 .field-input::placeholder{color:#5a6070}
-.choices{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
-.choice{background:#1a1c22;border:1.5px solid #2b2e37;border-radius:14px;padding:15px 17px;font-size:15px;line-height:1.3;color:#e8e9eb;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.btn-field-ok{background:#1a1c22;border:1.5px solid #2b2e37;border-radius:50px;padding:10px 22px;color:#f6f7f9;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
+.btn-field-ok:hover{background:#082a49;border-color:#078cff}
+.choices{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.choice{background:#1a1c22;border:1.5px solid #2b2e37;border-radius:14px;padding:14px 17px;font-size:15px;line-height:1.3;color:#e8e9eb;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
 .choice:hover{border-color:#3d4150;background:#1e2028}
 .choice.selected{background:#082a49;border-color:#078cff;color:#fff}
 .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid #4a4e5a;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .choice.selected .dot{border-color:#078cff;background:#078cff}
 .choice.selected .dot::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff}
+.outros-box{margin-top:10px;display:none}
 .bottom{position:fixed;bottom:0;left:0;right:0;padding:16px 20px 24px;background:linear-gradient(to top,#090a0d 70%,transparent);display:flex;align-items:center;justify-content:space-between;max-width:520px;margin:0 auto}
 .bottom{left:50%;transform:translateX(-50%);width:100%}
 .btn-back{background:none;border:none;color:#9297a0;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 4px;font-family:inherit}
@@ -42,7 +44,6 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
 .btn-ok{background:#078cff;border:none;border-radius:50px;padding:14px 28px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:inherit;box-shadow:0 6px 20px rgba(7,140,255,.3);transition:background .15s,transform .1s}
 .btn-ok:hover{background:#0575e0}
 .btn-ok:active{transform:scale(.97)}
-.btn-ok .check{font-size:16px}
 .final-wrap{text-align:center}
 .check-circle{width:80px;height:80px;border-radius:50%;background:#071b36;border:1px solid #078cff;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 28px;box-shadow:0 0 0 12px rgba(7,140,255,.07)}
 .final-wrap h2{font-size:28px;margin-bottom:12px}
@@ -55,19 +56,18 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
 <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
 <div class="wrap">
   <div class="top-bar">
-    <div class="logo"><img src="./LOGO_-_NEXO.png" alt="Nexo"></div>
+    <div class="logo"><img id="logo-img" src="./LOGO_-_NEXO.png" alt="Nexo" style="height:60px"></div>
     <div class="counter" id="ctr">1 de 8</div>
   </div>
   <div class="screen active" id="s1">
-    <div class="q-num">01 <span>↳</span></div>
-    <h2>Qual é seu nome?</h2>
+    <div class="q-header"><span class="q-num">01 <span>↳</span></span><h2>Qual é seu nome?</h2></div>
     <div class="field-wrap">
       <input class="field-input" id="f_nome" type="text" placeholder="Digite seu nome" autocomplete="given-name"/>
     </div>
+    <button class="btn-field-ok" onclick="goNext()">Ok ✓</button>
   </div>
   <div class="screen" id="s2">
-    <div class="q-num">02 <span>↳</span></div>
-    <h2>Qual é o principal desafio que sua empresa enfrenta hoje?</h2>
+    <div class="q-header"><span class="q-num">02 <span>↳</span></span><h2>Qual é o principal desafio que sua empresa enfrenta hoje?</h2></div>
     <div class="choices" id="ch2">
       <div class="choice" data-val="Atrair mais clientes todos os meses"><span>Atrair mais clientes todos os meses</span><div class="dot"></div></div>
       <div class="choice" data-val="Receber poucos contatos ou leads ruins"><span>Receber poucos contatos ou leads ruins</span><div class="dot"></div></div>
@@ -75,58 +75,64 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
       <div class="choice" data-val="Aumentar as vendas e escalar o negócio"><span>Aumentar as vendas e escalar o negócio</span><div class="dot"></div></div>
       <div class="choice" data-val="Melhorar a presença e imagem da marca"><span>Melhorar a presença e imagem da marca</span><div class="dot"></div></div>
       <div class="choice" data-val="Criar uma estratégia para um novo produto ou serviço"><span>Criar uma estratégia para um novo produto ou serviço</span><div class="dot"></div></div>
-      <div class="choice" data-val="Outros"><span>Outros</span><div class="dot"></div></div>
+      <div class="choice" id="choice-outros" data-val="Outros"><span>Outros</span><div class="dot"></div></div>
+    </div>
+    <div class="outros-box" id="outros-box">
+      <input class="field-input" id="f_outros" type="text" placeholder="Descreva seu desafio..."/>
     </div>
   </div>
   <div class="screen" id="s3">
-    <div class="q-num">03 <span>↳</span></div>
-    <h2>Precisamos do seu WhatsApp para passar todas as informações sobre o serviço. Qual é o seu melhor WhatsApp?</h2>
+    <div class="q-header"><span class="q-num">03 <span>↳</span></span><h2>Precisamos do seu WhatsApp para passar todas as informações sobre o serviço.</h2></div>
     <div class="field-wrap">
       <input class="field-input" id="f_wpp" type="tel" placeholder="(11) 99999-9999" autocomplete="tel"/>
     </div>
+    <button class="btn-field-ok" onclick="goNext()">Ok ✓</button>
   </div>
   <div class="screen" id="s4">
-    <div class="q-num">04 <span>↳</span></div>
-    <h2>Qual é o arroba do seu Instagram ou o site da sua empresa?</h2>
+    <div class="q-header"><span class="q-num">04 <span>↳</span></span><h2>@ do Instagram ou site da sua empresa</h2></div>
     <div class="field-wrap">
       <input class="field-input" id="f_insta" type="text" placeholder="@suaempresa ou site.com.br" autocomplete="url"/>
     </div>
+    <button class="btn-field-ok" onclick="goNext()">Ok ✓</button>
   </div>
   <div class="screen" id="s5">
-    <div class="q-num">05 <span>↳</span></div>
-    <h2>Qual segmento da sua empresa?</h2>
+    <div class="q-header"><span class="q-num">05 <span>↳</span></span><h2>Qual segmento da sua empresa?</h2></div>
     <div class="choices" id="ch5">
-      <div class="choice" data-val="Serviços"><span>Serviços</span><div class="dot"></div></div>
-      <div class="choice" data-val="Comércio / varejo"><span>Comércio / varejo</span><div class="dot"></div></div>
-      <div class="choice" data-val="Saúde e bem-estar"><span>Saúde e bem-estar</span><div class="dot"></div></div>
+      <div class="choice" data-val="Provedor de internet"><span>Provedor de internet</span><div class="dot"></div></div>
+      <div class="choice" data-val="Clínica / Saúde / Odontologia"><span>Clínica / Saúde / Odontologia</span><div class="dot"></div></div>
+      <div class="choice" data-val="Loja física"><span>Loja física</span><div class="dot"></div></div>
+      <div class="choice" data-val="E-commerce"><span>E-commerce</span><div class="dot"></div></div>
+      <div class="choice" data-val="Indústria"><span>Indústria</span><div class="dot"></div></div>
+      <div class="choice" data-val="Serviço B2B"><span>Serviço B2B</span><div class="dot"></div></div>
+      <div class="choice" data-val="Infoproduto"><span>Infoproduto</span><div class="dot"></div></div>
       <div class="choice" data-val="Educação"><span>Educação</span><div class="dot"></div></div>
-      <div class="choice" data-val="Tecnologia"><span>Tecnologia</span><div class="dot"></div></div>
-      <div class="choice" data-val="Outro segmento"><span>Outro segmento</span><div class="dot"></div></div>
+      <div class="choice" data-val="Outros"><span>Outros</span><div class="dot"></div></div>
     </div>
   </div>
   <div class="screen" id="s6">
-    <div class="q-num">06 <span>↳</span></div>
-    <h2>Quanto você já investiu em marketing ou vendas e atendimentos?</h2>
+    <div class="q-header"><span class="q-num">06 <span>↳</span></span><h2>Quanto você já investiu em marketing ou vendas anteriormente?</h2></div>
     <div class="choices" id="ch6">
-      <div class="choice" data-val="Até R$ 1.000 / mês"><span>Até R$ 1.000 / mês</span><div class="dot"></div></div>
-      <div class="choice" data-val="R$ 1.000 a R$ 3.000"><span>R$ 1.000 a R$ 3.000</span><div class="dot"></div></div>
-      <div class="choice" data-val="R$ 3.000 a R$ 7.000"><span>R$ 3.000 a R$ 7.000</span><div class="dot"></div></div>
-      <div class="choice" data-val="Acima de R$ 7.000"><span>Acima de R$ 7.000</span><div class="dot"></div></div>
+      <div class="choice" data-val="Nunca investi"><span>Nunca investi</span><div class="dot"></div></div>
+      <div class="choice" data-val="Até R$ 2.000 / mês"><span>Até R$ 2.000 / mês</span><div class="dot"></div></div>
+      <div class="choice" data-val="Entre R$ 2.000 a R$ 5.000"><span>Entre R$ 2.000 a R$ 5.000</span><div class="dot"></div></div>
+      <div class="choice" data-val="Entre R$ 5.000 a R$ 10.000 / mês"><span>Entre R$ 5.000 a R$ 10.000 / mês</span><div class="dot"></div></div>
+      <div class="choice" data-val="Entre R$ 10.000 a R$ 50.000 / mês"><span>Entre R$ 10.000 a R$ 50.000 / mês</span><div class="dot"></div></div>
+      <div class="choice" data-val="Acima de R$ 50.000 / mês"><span>Acima de R$ 50.000 / mês</span><div class="dot"></div></div>
     </div>
   </div>
   <div class="screen" id="s7">
-    <div class="q-num">07 <span>↳</span></div>
-    <h2>Qual o faturamento médio mensal da sua empresa atualmente?</h2>
+    <div class="q-header"><span class="q-num">07 <span>↳</span></span><h2>Qual o faturamento médio mensal da sua empresa atualmente?</h2></div>
     <div class="choices" id="ch7">
-      <div class="choice" data-val="Até R$ 10 mil"><span>Até R$ 10 mil</span><div class="dot"></div></div>
-      <div class="choice" data-val="R$ 10 mil a R$ 30 mil"><span>R$ 10 mil a R$ 30 mil</span><div class="dot"></div></div>
-      <div class="choice" data-val="R$ 30 mil a R$ 100 mil"><span>R$ 30 mil a R$ 100 mil</span><div class="dot"></div></div>
-      <div class="choice" data-val="Acima de R$ 100 mil"><span>Acima de R$ 100 mil</span><div class="dot"></div></div>
+      <div class="choice" data-val="Até R$ 5 mil"><span>Até R$ 5 mil</span><div class="dot"></div></div>
+      <div class="choice" data-val="R$ 5 mil a R$ 15 mil"><span>R$ 5 mil a R$ 15 mil</span><div class="dot"></div></div>
+      <div class="choice" data-val="R$ 15 mil a R$ 50 mil"><span>R$ 15 mil a R$ 50 mil</span><div class="dot"></div></div>
+      <div class="choice" data-val="R$ 50 mil a R$ 100 mil"><span>R$ 50 mil a R$ 100 mil</span><div class="dot"></div></div>
+      <div class="choice" data-val="R$ 100 mil a R$ 500 mil"><span>R$ 100 mil a R$ 500 mil</span><div class="dot"></div></div>
+      <div class="choice" data-val="Acima de R$ 500 mil"><span>Acima de R$ 500 mil</span><div class="dot"></div></div>
     </div>
   </div>
   <div class="screen" id="s8">
-    <div class="q-num">08 <span>↳</span></div>
-    <h2>Caso haja vaga, quando você pretende iniciar o serviço?</h2>
+    <div class="q-header"><span class="q-num">08 <span>↳</span></span><h2>Caso haja vaga, quando você pretende iniciar o serviço?</h2></div>
     <div class="choices" id="ch8">
       <div class="choice" data-val="Urgente"><span>Urgente</span><div class="dot"></div></div>
       <div class="choice" data-val="Nas próximas semanas"><span>Nas próximas semanas</span><div class="dot"></div></div>
@@ -146,24 +152,29 @@ h2{font-size:clamp(22px,5vw,30px);font-weight:780;line-height:1.15;letter-spacin
 </div>
 <div class="bottom" id="nav">
   <button class="btn-back" id="btn-back" onclick="goBack()"><span class="arr">‹</span> Voltar</button>
-  <button class="btn-ok" id="btn-ok" onclick="goNext()"><span id="btn-label">Continuar</span> <span class="check">✓</span></button>
+  <button class="btn-ok" id="btn-ok-nav" onclick="goNext()"><span id="btn-label">Ok</span> ✓</button>
 </div>
 <script>
 var current=1,total=8,answers={};
 var choiceScreens={2:'ch2',5:'ch5',6:'ch6',7:'ch7',8:'ch8'};
 var inputScreens={1:'f_nome',3:'f_wpp',4:'f_insta'};
-var okLabels={1:'Ok',2:'Ok',3:'Continuar',4:'Continuar',5:'Ok',6:'Ok',7:'Ok',8:'Enviar respostas'};
+var okLabels={2:'Ok',5:'Ok',6:'Ok',7:'Ok',8:'Enviar respostas'};
+var logoH={1:60,2:40,3:52,4:52,5:38,6:38,7:38,8:42,9:50};
 function updateUI(){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
-  document.getElementById('s'+(current<=total?current:9)).classList.add('active');
+  var sId=current<=total?current:9;
+  document.getElementById('s'+sId).classList.add('active');
   var pct=Math.round((current-1)/total*100);
   document.getElementById('prog').style.width=pct+'%';
   document.getElementById('ctr').textContent=current<=total?current+' de '+total:'';
+  document.getElementById('logo-img').style.height=(logoH[sId]||50)+'px';
   var nav=document.getElementById('nav');
   if(current>total){nav.style.display='none';return;}
   nav.style.display='flex';
   document.getElementById('btn-back').disabled=current===1;
-  document.getElementById('btn-label').textContent=okLabels[current]||'Ok';
+  var navOk=document.getElementById('btn-ok-nav');
+  if(inputScreens[current]){navOk.style.display='none';}
+  else{navOk.style.display='flex';document.getElementById('btn-label').textContent=okLabels[current]||'Ok';}
 }
 document.querySelectorAll('.choices').forEach(function(group){
   group.querySelectorAll('.choice').forEach(function(c){
@@ -171,11 +182,19 @@ document.querySelectorAll('.choices').forEach(function(group){
       group.querySelectorAll('.choice').forEach(function(x){x.classList.remove('selected');});
       c.classList.add('selected');
       answers['q'+current]=c.getAttribute('data-val');
+      if(current===2){
+        var box=document.getElementById('outros-box');
+        if(c.getAttribute('data-val')==='Outros'){box.style.display='block';}
+        else{box.style.display='none';}
+      }
     });
   });
 });
 document.querySelectorAll('.field-input').forEach(function(inp){
-  inp.addEventListener('input',function(){answers['q'+current]=inp.value.trim();});
+  inp.addEventListener('input',function(){
+    if(inp.id==='f_outros'){answers['q2']='Outros: '+inp.value.trim();}
+    else{answers['q'+current]=inp.value.trim();}
+  });
 });
 function validate(){
   if(inputScreens[current]){
@@ -202,11 +221,9 @@ function goNext(){
   current++;updateUI();window.scrollTo(0,0);
 }
 function goBack(){if(current>1){current--;updateUI();window.scrollTo(0,0);}}
-function sendData(){
-  try{sessionStorage.setItem('nexo_lead',JSON.stringify(answers));}catch(e){}
-}
+function sendData(){try{sessionStorage.setItem('nexo_lead',JSON.stringify(answers));}catch(e){}}
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&inputScreens[current])goNext();});
 updateUI();
 </script>
 </body>
-</html>
+                                                                                                                                        </html>
